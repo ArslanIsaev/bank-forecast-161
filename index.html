@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сбер и Москва — прогноз на 2028–2030 годы</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="wrap"><b><span>16.1</span> &nbsp; Анализ данных</b><nav><a href="#forecast">Прогноз</a><a href="#compare">Точность</a><a href="#lab">Имитация</a><a href="#data">Данные</a></nav></div></header>
+<main class="wrap">
+<p class="tag">Математические методы анализа данных &nbsp; / &nbsp; 2007–2030</p>
+<h1>Показатели Сбера<br>и инфляция в Москве</h1>
+<p class="intro">Какой метод точнее на три–пять лет вперёд? Сравним тренд, авторегрессию и ближайших соседей с прогнозом по последнему наблюдению.</p>
+<section id="forecast"><div class="row"><h2>Прогноз на 2028–2030 годы</h2><button id="save">Скачать CSV ↓</button></div>
+<div class="tabs" id="tabs"></div><div class="panel"><div id="figures"></div>
+<div id="plot"></div><div class="legend"><span>Факт</span><span>Прогноз</span><span>Сценарии P10–P90</span></div></div>
+<p id="reading"></p><details><summary>Как получены значения за каждый год</summary><div id="steps"></div></details></section>
+<section id="compare"><p class="tag">01 &nbsp; / &nbsp; Проверка по прошлым годам</p><h2>Сравнение моделей</h2>
+<p>Выбрана модель с наименьшей средней абсолютной ошибкой (MAE) на горизонте 3–5 лет. RMSE сильнее учитывает крупные промахи. Смещение — средняя разность прогноза и факта.</p>
+<label>Срок прогноза <select id="horizon"><option value="0">3–5 лет вместе</option><option value="1">1 год</option><option value="3">3 года</option><option value="4">4 года</option><option value="5">5 лет</option></select></label>
+<div id="rank"></div><p id="method"></p>
+<details><summary>Проверить прогнозы и ошибки по годам</summary><div id="test"></div></details>
+<details><summary>Как интерпретировать каждую модель</summary>
+<p><b>Наивная модель</b> сохраняет последнее наблюдение на всех шагах.</p>
+<p><b>Тренд</b> прибавляет постоянную величину за год. Коэффициенты найдены методом наименьших квадратов по всем доступным на дату расчёта годам.</p>
+<p><b>AR(1)</b> умножает последний уровень на коэффициент инерции и добавляет константу. Со второго шага вместо факта используется предыдущий прогноз.</p>
+<p><b>kNN-4</b> ищет четыре ближайших уровня среди лет с известным продолжением. Усредняются показатели следующих за ними лет. При равном расстоянии приоритет у более позднего года. Среднее становится новым входом.</p><div id="sens"></div></details></section>
+<section id="lab"><p class="tag">02 &nbsp; / &nbsp; Имитационная модель</p><h2>Насколько меняется результат?</h2>
+<p>В каждом из 10 000 прогонов случайно выбираем остатки одного исторического года сразу для трёх рядов. Измените масштаб отклонений и сравните диапазон с точечным прогнозом.</p>
+<div class="controls"><label>Масштаб отклонений &nbsp; <output id="factor"></output><input type="range" min="0" max="2" step="0.1" value="1" id="scale"></label><button id="random">Новая выборка</button><button id="reset">Сбросить</button></div>
+<div id="sim"></div><p id="seed"></p><p>P10 и P90 ограничивают центральные 80% сценариев с учётом дискретности выборки. Это условный разброс при заданной модели. Для инфляции прогноз внутри каждого прогона зависит от предыдущего случайного уровня, поэтому медиана может отличаться от расчёта без шоков.</p>
+<details><summary>Разобрать первый прогон</summary><div id="first"></div></details></section>
+<section id="data"><p class="tag">03 &nbsp; / &nbsp; Основа расчёта</p><h2>Исходные ряды и источники</h2>
+<p>Активы группы Сбер на конец года и прибыль за год по МСФО выражены в номинальных миллиардах рублей. Инфляция по Москве равна декабрьскому ИПЦ к декабрю прошлого года минус 100. Расчёты выполнены по округлённым данным.</p>
+<details><summary>19 годовых наблюдений</summary><div id="history"></div></details>
+<details><summary>Литература и ссылки на данные</summary><ol id="refs"></ol></details>
+<p><a href="model.js" download>Скачать код модели</a> &nbsp; <a href="data.csv" download>Скачать исходные данные</a></p></section>
+<footer>Учебный проект, вариант 16.1. Расчёты не являются официальным прогнозом Сбера или Банка России.</footer></main>
+<script src="model.js"></script><script src="sources.js"></script><script src="app.js"></script></html>
